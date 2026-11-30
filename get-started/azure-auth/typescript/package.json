@@ -19,8 +19,8 @@
   },
   "dependencies": {
     "@azure/identity": "^4.14.1",
-    "@microsoft/kiota-authentication-azure": "^1.0.0-preview.114",
-    "@microsoft/kiota-bundle": "^1.0.0-preview.114",
+    "@microsoft/kiota-authentication-azure": "^1.0.0-preview.115",
+    "@microsoft/kiota-bundle": "^1.0.0-preview.115",
     "node-fetch": "^3.3.2"
   },
   "type": "module"
