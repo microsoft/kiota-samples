@@ -18,23 +18,23 @@ GEM
     iso8601 (0.13.0)
     json (3.1.0)
     logger (1.7.0)
-    microsoft_kiota_abstractions (0.26.0)
+    microsoft_kiota_abstractions (0.27.0)
       iso8601 (~> 0.13.0)
       stduritemplate (>= 2.0.13, < 2.1.0)
-    microsoft_kiota_faraday (0.26.0)
+    microsoft_kiota_faraday (0.27.0)
       faraday (~> 2.7, >= 2.7.2)
-      microsoft_kiota_abstractions (= 0.26.0)
-    microsoft_kiota_serialization_form (0.26.0)
-      microsoft_kiota_abstractions (= 0.26.0)
+      microsoft_kiota_abstractions (= 0.27.0)
+    microsoft_kiota_serialization_form (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
-    microsoft_kiota_serialization_json (0.26.0)
+    microsoft_kiota_serialization_json (0.27.0)
       json (>= 2.6.3, < 3.2.0)
-      microsoft_kiota_abstractions (= 0.26.0)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
-    microsoft_kiota_serialization_multipart (0.26.0)
-      microsoft_kiota_abstractions (= 0.26.0)
-    microsoft_kiota_serialization_text (0.26.0)
-      microsoft_kiota_abstractions (= 0.26.0)
+    microsoft_kiota_serialization_multipart (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
+    microsoft_kiota_serialization_text (0.27.0)
+      microsoft_kiota_abstractions (= 0.27.0)
       uuidtools (>= 2.2, < 3.1)
     net-http (0.10.0)
       net-protocol (>= 0.3.0)
@@ -93,12 +93,12 @@ CHECKSUMS
   iso8601 (0.13.0) sha256=298c2b15b7be5fa95a1372813d36a2257656cd8e906dfbc1f5cb409851425aa2
   json (3.1.0) sha256=3ce7ccf8fde58960177a3a756c31f292a4c1e1dedee884547096a5b0604e3bd8
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  microsoft_kiota_abstractions (0.26.0) sha256=3e362a0c7e8d4aa3d7677e0e26306709907e68bebd1609db67b47daa7eef62c9
-  microsoft_kiota_faraday (0.26.0) sha256=2c687880f0b58b6dc9f88db4b609b44298c8a395143203c3d94f95e85390bede
-  microsoft_kiota_serialization_form (0.26.0) sha256=dedeb8c1bf6283145e29981696ba7c9678681bbca4d4b81a36c5e1b74f7cb5bb
-  microsoft_kiota_serialization_json (0.26.0) sha256=a5787ffb4c5dff096bf172f7a5b34b6138a40b6ec1b29294d1288f7f5e7f8448
-  microsoft_kiota_serialization_multipart (0.26.0) sha256=cdb49bd165df2a3037f79c0a265a5a384f77b5da85a0a679a30272bd6e879a50
-  microsoft_kiota_serialization_text (0.26.0) sha256=34327fa080639e7d7bdd35831ec117b3da4fa4555c3524096f2177a75727aea6
+  microsoft_kiota_abstractions (0.27.0) sha256=d781fbe8f31df536cefb82c6f5489c9ca7a9d4ce0befbca47dae7bb7aee1812d
+  microsoft_kiota_faraday (0.27.0) sha256=42fc88f721f213b0e9033e6a4ef279e6296179cb7d1f835704a33e71ce5ca6f4
+  microsoft_kiota_serialization_form (0.27.0) sha256=7c632157c2b492f19ed63bb3f1e9c0ec4035e88458614aa3e2f0a2a414630dc4
+  microsoft_kiota_serialization_json (0.27.0) sha256=28f339e238f0b6288cdc233dc70afbce79b4b7f470ef6ab590462d286e90c7a6
+  microsoft_kiota_serialization_multipart (0.27.0) sha256=8ed2acb0f39f74c3f297390a68674e6e96503d4bf47fc3a1b603e484055e7623
+  microsoft_kiota_serialization_text (0.27.0) sha256=22d869d0f592d6b0b2618f209da6d3e5984e2740fc43631c8699c12eba0e98f7
   net-http (0.10.0) sha256=1a2ff6e37a05724973c43f2bf7bf105f59c36a4cd0a7e9b1c021a0a566987c27
   net-protocol (0.4.0) sha256=f9f90c8c6f64794a45160bf422177a336db12809de3beeeaa26b88fcd2e8c853
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
