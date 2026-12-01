@@ -13,13 +13,13 @@ repositories {
 dependencies {
     implementation 'org.apache.commons:commons-text'
     implementation project(':utilities')
-    implementation 'com.microsoft.kiota:microsoft-kiota-abstractions:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-authentication-azure:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-http-okHttp:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-json:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-text:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-form:1.10.5'
-    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-multipart:1.10.5'
+    implementation 'com.microsoft.kiota:microsoft-kiota-abstractions:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-authentication-azure:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-http-okHttp:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-json:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-text:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-form:1.11.0'
+    implementation 'com.microsoft.kiota:microsoft-kiota-serialization-multipart:1.11.0'
     implementation 'com.azure:azure-identity:1.19.0'
 }
 
