@@ -1,0 +1,81 @@
+package kiotaposts;
+
+import com.microsoft.kiota.RequestAdapter;
+import com.microsoft.kiota.RequestInformation;
+import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.SerializationWriterFactory;
+
+import org.junit.Test;
+
+import java.io.ByteArrayInputStream;
+import java.lang.reflect.Proxy;
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.Assert.assertEquals;
+
+public class AppTest {
+
+    static RequestAdapter createStubAdapter(
+            final List<String> recordedRequests,
+            final List<?> collectionResult,
+            final Object singleResult) {
+        final SerializationWriter writer =
+                (SerializationWriter)
+                        Proxy.newProxyInstance(
+                                SerializationWriter.class.getClassLoader(),
+                                new Class<?>[] {SerializationWriter.class},
+                                (proxy, method, args) -> {
+                                    if ("getSerializedContent".equals(method.getName())) {
+                                        return new ByteArrayInputStream(new byte[0]);
+                                    }
+                                    return null;
+                                });
+        final SerializationWriterFactory writerFactory =
+                (SerializationWriterFactory)
+                        Proxy.newProxyInstance(
+                                SerializationWriterFactory.class.getClassLoader(),
+                                new Class<?>[] {SerializationWriterFactory.class},
+                                (proxy, method, args) -> {
+                                    if ("getSerializationWriter".equals(method.getName())) {
+                                        return writer;
+                                    }
+                                    return null;
+                                });
+        return (RequestAdapter)
+                Proxy.newProxyInstance(
+                        RequestAdapter.class.getClassLoader(),
+                        new Class<?>[] {RequestAdapter.class},
+                        (proxy, method, args) -> {
+                            final String name = method.getName();
+                            if ("getSerializationWriterFactory".equals(name)) {
+                                return writerFactory;
+                            }
+                            if ("getBaseUrl".equals(name)) {
+                                return "https://jsonplaceholder.typicode.com";
+                            }
+                            if (args != null && args.length > 0 && args[0] instanceof RequestInformation) {
+                                final RequestInformation info = (RequestInformation) args[0];
+                                recordedRequests.add(info.httpMethod + " " + info.urlTemplate);
+                            }
+                            if ("sendCollection".equals(name)) {
+                                return collectionResult;
+                            }
+                            if ("send".equals(name)) {
+                                return singleResult;
+                            }
+                            return null;
+                        });
+    }
+
+    @Test
+    public void runHandlesNullApiResponsesWithoutThrowing() {
+        final List<String> recordedRequests = new ArrayList<>();
+        final RequestAdapter adapter = createStubAdapter(recordedRequests, null, null);
+        final kiotaposts.client.PostsClient client = new kiotaposts.client.PostsClient(adapter);
+
+        App.run(client);
+
+        assertEquals(5, recordedRequests.size());
+    }
+}
