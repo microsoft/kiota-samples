@@ -61,4 +61,22 @@ public class AppTest {
         final String output = new String(out.toByteArray(), StandardCharsets.UTF_8);
         assertTrue(output.contains("Hello Megan Bowen, your ID is user-123"));
     }
+
+    @Test
+    public void fetchAndPrintUserHandlesNullUserWithoutThrowing() {
+        final GetUserApiClient client = new GetUserApiClient(createStubAdapter(null));
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        final PrintStream originalOut = System.out;
+        try {
+            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8.name()));
+            App.fetchAndPrintUser(client);
+        } catch (Exception ex) {
+            throw new RuntimeException(ex);
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        final String output = new String(out.toByteArray(), StandardCharsets.UTF_8);
+        assertTrue(output.contains("No user profile returned."));
+    }
 }
