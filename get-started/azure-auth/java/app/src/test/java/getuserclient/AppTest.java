@@ -3,9 +3,62 @@
  */
 package getuserclient;
 
+import com.microsoft.kiota.RequestAdapter;
+import com.microsoft.kiota.RequestInformation;
+
+import getuserclient.apiclient.GetUserApiClient;
+import getuserclient.apiclient.models.User;
+
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
+
+import static org.junit.Assert.assertTrue;
 
 public class AppTest {
 
+    static RequestAdapter createStubAdapter(final User userToReturn) {
+        return (RequestAdapter)
+                Proxy.newProxyInstance(
+                        RequestAdapter.class.getClassLoader(),
+                        new Class<?>[] {RequestAdapter.class},
+                        (proxy, method, args) -> {
+                            final String name = method.getName();
+                            if ("getBaseUrl".equals(name)) {
+                                return "https://graph.microsoft.com/v1.0";
+                            }
+                            if ("send".equals(name)) {
+                                return userToReturn;
+                            }
+                            if (args != null && args.length > 0 && args[0] instanceof RequestInformation) {
+                                return null;
+                            }
+                            return null;
+                        });
+    }
+
+    @Test
+    public void fetchAndPrintUserPrintsDisplayNameAndId() {
+        final User user = new User();
+        user.setDisplayName("Megan Bowen");
+        user.setId("user-123");
+
+        final GetUserApiClient client = new GetUserApiClient(createStubAdapter(user));
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        final PrintStream originalOut = System.out;
+        try {
+            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8.name()));
+            App.fetchAndPrintUser(client);
+        } catch (Exception ex) {
+            throw new RuntimeException(ex);
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        final String output = new String(out.toByteArray(), StandardCharsets.UTF_8);
+        assertTrue(output.contains("Hello Megan Bowen, your ID is user-123"));
+    }
 }
