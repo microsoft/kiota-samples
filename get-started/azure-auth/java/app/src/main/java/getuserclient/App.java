@@ -37,8 +37,12 @@ public class App {
 
         try {
             final User me = client.me().get();
-            System.out.printf("Hello %s, your ID is %s%n",
-                    me.getDisplayName(), me.getId());
+            if (me != null) {
+                System.out.printf("Hello %s, your ID is %s%n",
+                        me.getDisplayName(), me.getId());
+            } else {
+                System.out.println("No user profile returned.");
+            }
         } catch (Exception err) {
             System.out.printf("Error: %s%n", err.getMessage());
         }
