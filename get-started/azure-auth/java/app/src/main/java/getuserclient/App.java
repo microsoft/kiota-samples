@@ -34,7 +34,10 @@ public class App {
         final DefaultRequestAdapter adapter = new DefaultRequestAdapter(authProvider);
 
         final GetUserApiClient client = new GetUserApiClient(adapter);
+        fetchAndPrintUser(client);
+    }
 
+    static void fetchAndPrintUser(final GetUserApiClient client) {
         try {
             final User me = client.me().get();
             if (me != null) {
