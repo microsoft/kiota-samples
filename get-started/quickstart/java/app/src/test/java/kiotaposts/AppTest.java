@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 public class AppTest {
 
@@ -77,5 +78,29 @@ public class AppTest {
         App.run(client);
 
         assertEquals(5, recordedRequests.size());
+    }
+
+    @Test
+    public void runExecutesFullCrudWorkflowWithPopulatedResponses() {
+        final List<String> recordedRequests = new ArrayList<>();
+        final kiotaposts.client.models.Post post = new kiotaposts.client.models.Post();
+        post.setId(5);
+        post.setTitle("Sample");
+        post.setBody("Body");
+
+        final List<kiotaposts.client.models.Post> posts = new ArrayList<>();
+        posts.add(post);
+
+        final RequestAdapter adapter = createStubAdapter(recordedRequests, posts, post);
+        final kiotaposts.client.PostsClient client = new kiotaposts.client.PostsClient(adapter);
+
+        App.run(client);
+
+        assertEquals(5, recordedRequests.size());
+        assertTrue(recordedRequests.get(0).startsWith("GET ") && recordedRequests.get(0).contains("/posts"));
+        assertTrue(recordedRequests.get(1).startsWith("GET ") && recordedRequests.get(1).contains("/posts/{post%2Did}"));
+        assertTrue(recordedRequests.get(2).startsWith("POST ") && recordedRequests.get(2).contains("/posts"));
+        assertTrue(recordedRequests.get(3).startsWith("PATCH ") && recordedRequests.get(3).contains("/posts/{post%2Did}"));
+        assertTrue(recordedRequests.get(4).startsWith("DELETE ") && recordedRequests.get(4).contains("/posts/{post%2Did}"));
     }
 }
