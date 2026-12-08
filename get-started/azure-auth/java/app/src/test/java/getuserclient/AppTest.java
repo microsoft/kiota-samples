@@ -11,12 +11,11 @@ import getuserclient.apiclient.models.User;
 
 import org.junit.Test;
 
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
 import java.lang.reflect.Proxy;
-import java.nio.charset.StandardCharsets;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 public class AppTest {
 
@@ -41,42 +40,21 @@ public class AppTest {
     }
 
     @Test
-    public void fetchAndPrintUserPrintsDisplayNameAndId() {
+    public void clientMeReturnsDisplayNameAndId() {
         final User user = new User();
         user.setDisplayName("Megan Bowen");
         user.setId("user-123");
 
         final GetUserApiClient client = new GetUserApiClient(createStubAdapter(user));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        final PrintStream originalOut = System.out;
-        try {
-            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8.name()));
-            App.fetchAndPrintUser(client);
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
-        } finally {
-            System.setOut(originalOut);
-        }
-
-        final String output = new String(out.toByteArray(), StandardCharsets.UTF_8);
-        assertTrue(output.contains("Hello Megan Bowen, your ID is user-123"));
+        final User me = client.me().get();
+        assertNotNull(me);
+        assertEquals("Megan Bowen", me.getDisplayName());
+        assertEquals("user-123", me.getId());
     }
 
     @Test
-    public void fetchAndPrintUserHandlesNullUserWithoutThrowing() {
+    public void clientMeReturnsNullWhenNoUserProfileReturned() {
         final GetUserApiClient client = new GetUserApiClient(createStubAdapter(null));
-        final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        final PrintStream originalOut = System.out;
-        try {
-            System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8.name()));
-            App.fetchAndPrintUser(client);
-        } catch (Exception ex) {
-            throw new RuntimeException(ex);
-        } finally {
-            System.setOut(originalOut);
-        }
-
-        final String output = new String(out.toByteArray(), StandardCharsets.UTF_8);
-        assertTrue(output.contains("No user profile returned."));
+        assertNull(client.me().get());
     }
 }

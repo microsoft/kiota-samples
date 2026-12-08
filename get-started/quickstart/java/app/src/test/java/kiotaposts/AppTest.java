@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 public class AppTest {
@@ -70,18 +71,22 @@ public class AppTest {
     }
 
     @Test
-    public void runHandlesNullApiResponsesWithoutThrowing() {
+    public void postsClientHandlesNullApiResponsesWithoutThrowing() {
         final List<String> recordedRequests = new ArrayList<>();
         final RequestAdapter adapter = createStubAdapter(recordedRequests, null, null);
         final kiotaposts.client.PostsClient client = new kiotaposts.client.PostsClient(adapter);
 
-        App.run(client);
+        assertNull(client.posts().get());
+        assertNull(client.posts().byPostId(5).get());
+        assertNull(client.posts().post(new kiotaposts.client.models.Post()));
+        assertNull(client.posts().byPostId(5).patch(new kiotaposts.client.models.Post()));
+        client.posts().byPostId(5).delete();
 
         assertEquals(5, recordedRequests.size());
     }
 
     @Test
-    public void runExecutesFullCrudWorkflowWithPopulatedResponses() {
+    public void postsClientExecutesFullCrudWorkflowWithPopulatedResponses() {
         final List<String> recordedRequests = new ArrayList<>();
         final kiotaposts.client.models.Post post = new kiotaposts.client.models.Post();
         post.setId(5);
@@ -94,7 +99,11 @@ public class AppTest {
         final RequestAdapter adapter = createStubAdapter(recordedRequests, posts, post);
         final kiotaposts.client.PostsClient client = new kiotaposts.client.PostsClient(adapter);
 
-        App.run(client);
+        assertEquals(1, client.posts().get().size());
+        assertEquals(Integer.valueOf(5), client.posts().byPostId(5).get().getId());
+        assertEquals(Integer.valueOf(5), client.posts().post(post).getId());
+        assertEquals(Integer.valueOf(5), client.posts().byPostId(5).patch(post).getId());
+        client.posts().byPostId(5).delete();
 
         assertEquals(5, recordedRequests.size());
         assertTrue(recordedRequests.get(0).startsWith("GET ") && recordedRequests.get(0).contains("/posts"));

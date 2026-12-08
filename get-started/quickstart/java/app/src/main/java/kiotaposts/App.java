@@ -22,10 +22,7 @@ public class App {
         final DefaultRequestAdapter adapter = new DefaultRequestAdapter(authProvider);
 
         final PostsClient client = new PostsClient(adapter);
-        run(client);
-    }
 
-    static void run(final PostsClient client) {
         // GET /posts
         final List<Post> allPosts = client.posts().get();
         if (allPosts != null) {
