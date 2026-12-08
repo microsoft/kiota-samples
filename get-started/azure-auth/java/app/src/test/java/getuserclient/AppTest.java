@@ -3,9 +3,58 @@
  */
 package getuserclient;
 
+import com.microsoft.kiota.RequestAdapter;
+import com.microsoft.kiota.RequestInformation;
+
+import getuserclient.apiclient.GetUserApiClient;
+import getuserclient.apiclient.models.User;
+
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import java.lang.reflect.Proxy;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 
 public class AppTest {
 
+    static RequestAdapter createStubAdapter(final User userToReturn) {
+        return (RequestAdapter)
+                Proxy.newProxyInstance(
+                        RequestAdapter.class.getClassLoader(),
+                        new Class<?>[] {RequestAdapter.class},
+                        (proxy, method, args) -> {
+                            final String name = method.getName();
+                            if ("getBaseUrl".equals(name)) {
+                                return "https://graph.microsoft.com/v1.0";
+                            }
+                            if ("send".equals(name)) {
+                                return userToReturn;
+                            }
+                            if (args != null && args.length > 0 && args[0] instanceof RequestInformation) {
+                                return null;
+                            }
+                            return null;
+                        });
+    }
+
+    @Test
+    public void clientMeReturnsDisplayNameAndId() {
+        final User user = new User();
+        user.setDisplayName("Megan Bowen");
+        user.setId("user-123");
+
+        final GetUserApiClient client = new GetUserApiClient(createStubAdapter(user));
+        final User me = client.me().get();
+        assertNotNull(me);
+        assertEquals("Megan Bowen", me.getDisplayName());
+        assertEquals("user-123", me.getId());
+    }
+
+    @Test
+    public void clientMeReturnsNullWhenNoUserProfileReturned() {
+        final GetUserApiClient client = new GetUserApiClient(createStubAdapter(null));
+        assertNull(client.me().get());
+    }
 }
