@@ -3,10 +3,10 @@ module kiota_posts
 go 1.26.0
 
 require (
-	github.com/microsoft/kiota-abstractions-go v1.12.3
+	github.com/microsoft/kiota-abstractions-go v1.12.4
 	github.com/microsoft/kiota-bundle-go v1.5.2
-	github.com/microsoft/kiota-serialization-form-go v1.1.8
-	github.com/microsoft/kiota-serialization-json-go v1.1.6
+	github.com/microsoft/kiota-serialization-form-go v1.1.9
+	github.com/microsoft/kiota-serialization-json-go v1.1.7
 	github.com/microsoft/kiota-serialization-multipart-go v1.1.7
 	github.com/microsoft/kiota-serialization-text-go v1.1.8
 )
