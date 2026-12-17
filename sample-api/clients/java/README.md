@@ -57,7 +57,7 @@ The script also accepts optional parameters to change how it behaves.
 
 1. Select **Authentication** under **Manage**.
 1. Locate the **Advanced settings** section. Set the **Allow public client flows** toggle to **Yes**, then select **Save**.
-1. Create a new file in the [./app/src/main/resources/todoclient/settings](/app/src/main/resources/todoclient/settings) directory named **azure.properties** and add the following contents. Replace `YOUR_CLIENT_ID` with the client ID from your app registration, and replace `YOUR_TENANT_ID` with your tenant ID.
+1. Create a new file in the [./app/src/main/resources/todoclient/settings](./app/src/main/resources/todoclient/settings) directory named **azure.properties** and add the following contents. Replace `YOUR_CLIENT_ID` with the client ID from your app registration, and replace `YOUR_TENANT_ID` with your tenant ID.
 
     ```groovy
     azure.clientId=YOUR_CLIENT_ID
