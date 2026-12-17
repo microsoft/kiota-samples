@@ -72,7 +72,7 @@ The script also accepts optional parameters to change how it behaves.
 
 1. Select **Add scope**.
 1. Copy the new scope, you'll need it to configure client applications.
-1. Create a new file in the [./src](/src) directory named **appsettings.Development.json** and add the following contents. Replace `YOUR_CLIENT_ID` with the client ID from your app registration, and replace `YOUR_TENANT_ID` with your tenant ID.
+1. Create a new file in the [./src](./src) directory named **appsettings.Development.json** and add the following contents. Replace `YOUR_CLIENT_ID` with the client ID from your app registration, and replace `YOUR_TENANT_ID` with your tenant ID.
 
     ```json
     {
